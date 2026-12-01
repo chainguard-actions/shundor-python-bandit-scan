@@ -96,10 +96,8 @@ runs:
           ;;
         esac
 
-        targets=()
-        if [ -n "$INPUT_PATH" ]; then
-          read -r -d '' -a targets <<< "$INPUT_PATH" || true
-        fi
+        # shellcheck disable=SC2206
+        targets=($INPUT_PATH)   # same split and glob as upstream's unquoted $INPUT_PATH
 
         args=()
         [ -n "$LEVEL" ] && args+=("$LEVEL")
